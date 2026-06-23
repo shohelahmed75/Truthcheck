@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth Social Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <h2>TruthTracker</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard-view"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                <li data-target="words-view"><i class="fa-solid fa-tags"></i> Target Words</li>
+                <li data-target="settings-view"><i class="fa-solid fa-gear"></i> Settings</li>
+            </ul>
+
+            <div class="status-indicator">
+                <div class="blob animate"></div>
+                <span id="service-status">Service Active</span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header>
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Monitor Trump's Truth Social posts in real-time.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="btn-trigger-check">
+                        <i class="fa-solid fa-rotate"></i> Check Now
+                    </button>
+                    <div id="trigger-loader" class="loader hidden"></div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="stat-details">
+                            <h3>Tracking</h3>
+                            <p class="stat-value" id="stat-tracking-count">0 words</p>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="stat-details">
+                            <h3>Alerts Found</h3>
+                            <p class="stat-value" id="stat-found-count">0 hits</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-bolt"></i> Recent Discoveries</h2>
+                </div>
+                
+                <div class="discoveries-container" id="discoveries-container">
+                    <!-- Javascript will populate this -->
+                    <div class="empty-state">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>No targeted words found yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Target Words View -->
+            <section id="words-view" class="view">
+                <div class="card glass">
+                    <h2>Add Target Word</h2>
+                    <form id="add-word-form" class="inline-form">
+                        <div class="input-group">
+                            <input type="text" id="new-word-input" placeholder="e.g. economy, fake news..." required>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add</button>
+                    </form>
+                </div>
+
+                <div class="section-header mt-2">
+                    <h2><i class="fa-solid fa-list"></i> Managed Words</h2>
+                </div>
+                
+                <ul class="words-list" id="words-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view">
+                <div class="card glass">
+                    <h2><i class="fa-solid fa-envelope"></i> Email Configuration</h2>
+                    <p class="text-muted mb-2">Configure SMTP settings to receive alerts when words are found.</p>
+                    
+                    <form id="settings-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="setting-sender-email">Sender Email</label>
+                                <input type="email" id="setting-sender-email" placeholder="your_email@gmail.com">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="setting-sender-password">SMTP App Password</label>
+                                <input type="password" id="setting-sender-password" placeholder="••••••••••••••••">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="setting-recipient-email">Recipient Email</label>
+                                <input type="email" id="setting-recipient-email" placeholder="alert_me@gmail.com">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="setting-smtp-server">SMTP Server</label>
+                                <input type="text" id="setting-smtp-server" value="smtp.gmail.com" placeholder="smtp.gmail.com">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="setting-smtp-port">SMTP Port</label>
+                                <input type="number" id="setting-smtp-port" value="587" placeholder="587">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Settings</button>
+                            <span id="settings-save-status" class="status-msg"></span>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

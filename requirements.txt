@@ -1,0 +1,6 @@
+seleniumbase
+beautifulsoup4
+python-dotenv
+
+Flask
+APScheduler
