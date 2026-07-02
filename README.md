@@ -4,7 +4,7 @@ A Python & Flask-based monitoring tool that tracks posts from Donald Trump's Tru
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 - **Automated Scraping**: Uses `seleniumbase` with Undetected Chromedriver (`uc=True`) to seamlessly load Truth Social and bypass Cloudflare protection.
 - **Keyword Alerting**: Matches posts against active target keywords case-insensitively and sends email notifications.
