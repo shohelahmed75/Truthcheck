@@ -1,4 +1,4 @@
-# Truth Social Tracker 🚨
+# Truth Social Tracker
 
 A Python & Flask-based monitoring tool that tracks posts from Donald Trump's Truth Social profile (`@realDonaldTrump`) in real-time, scans them for specific target keywords, sends instant email notifications upon detection, and offers a clean web-based dashboard for configuration.
 
@@ -20,7 +20,7 @@ A Python & Flask-based monitoring tool that tracks posts from Donald Trump's Tru
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```bash
 ├── app.py              # Flask Web Server & APScheduler background loop
@@ -41,7 +41,7 @@ A Python & Flask-based monitoring tool that tracks posts from Donald Trump's Tru
 
 ---
 
-## 🛠️ Setup & Installation
+## Setup & Installation
 
 ### 1. Prerequisites
 - **Python 3.8+** installed.
@@ -75,7 +75,7 @@ TARGET_WORDS=fake news,economy,border,witch hunt
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
 You can run the application in two different ways depending on your needs:
 
@@ -95,7 +95,7 @@ This reads configurations purely from your `.env` file and executes checks every
 
 ---
 
-## 📧 Email Alert Setup (Gmail)
+## Email Alert Setup (Gmail)
 To send emails through Gmail, standard passwords are blocked. You must use an **App Password**:
 1. Go to your [Google Account Settings](https://myaccount.google.com/).
 2. Enable **2-Step Verification** if you haven't already.
@@ -105,7 +105,7 @@ To send emails through Gmail, standard passwords are blocked. You must use an **
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 The project includes unit tests for verifying tracking and filtering logic:
 ```bash
 pytest test_app.py
